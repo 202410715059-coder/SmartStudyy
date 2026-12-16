@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8ff" />
+  <title>SmartStudy — Pendamping Belajar Cerdas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="auth-screen" id="loginScreen" aria-labelledby="loginTitle">
+    <div class="auth-decoration auth-decoration-one"></div><div class="auth-decoration auth-decoration-two"></div>
+    <div class="auth-brand brand">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>Smart<span>Study</span><small>SMART LEARNING PLANNER</small></span>
+    </div>
+    <div class="auth-card">
+      <div class="auth-symbol"><span class="brand-mark"><span></span><span></span><span></span></span></div>
+      <div class="eyebrow">SELAMAT DATANG KEMBALI</div>
+      <h1 id="loginTitle">Masuk ke SmartStudy</h1>
+      <p class="auth-subtitle">Lanjutkan perjalanan belajarmu dengan rencana yang lebih terarah.</p>
+      <form id="loginForm" class="auth-form">
+        <label for="loginName">Nama mahasiswa</label>
+        <input id="loginName" name="name" type="text" placeholder="Contoh: Kevin Ramadhan" autocomplete="name" required />
+        <label for="loginRole">Daftar sebagai</label>
+        <select id="loginRole" name="role" class="compact-select" style="width:100%;padding:11px 12px;font-size:11px"><option value="mahasiswa">Mahasiswa</option><option value="dosen">Dosen</option></select>
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" placeholder="nama@email.com" autocomplete="username" required />
+        <label for="loginPassword">Kata sandi</label>
+        <div class="password-field"><input id="loginPassword" name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" minlength="8" required /><button type="button" id="togglePassword" aria-label="Tampilkan kata sandi">Lihat</button></div>
+        <div class="auth-options"><label class="remember-option"><input id="rememberLogin" type="checkbox" checked /> Ingat saya</label><span class="auth-safe"><span>✓</span> PHP + MySQL</span></div>
+        <p class="auth-error" id="loginError" role="alert"></p>
+        <button class="button button-primary auth-submit" type="submit">Masuk ke akun <span>→</span></button>
+      </form>
+      <button class="auth-mode-toggle" id="authModeToggle" type="button">Belum punya akun? <strong>Daftar sekarang</strong></button>
+      <div class="auth-divider"><span></span><small>SMARTER STUDY, ONE STEP AT A TIME</small><span></span></div>
+      <p class="auth-disclaimer">Akun dan data belajar disimpan di database MySQL SmartStudy.</p>
+    </div>
+    <div class="auth-footer">© 2026 SmartStudy · Pendamping Belajar Cerdas</div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SmartStudy beranda">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Smart<span>Study</span><small>SMART LEARNING PLANNER</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <button class="nav-item active mahasiswa-only" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-item mahasiswa-only" data-view="planner"><span class="nav-icon">▦</span>Rencana Belajar</button>
+        <button class="nav-item mahasiswa-only" data-view="courses"><span class="nav-icon">▤</span>Mata Kuliah & Tugas</button>
+        <button class="nav-item mahasiswa-only" data-view="checkin"><span class="nav-icon">◷</span>Check-in Sesi</button>
+        <button class="nav-item mahasiswa-only" data-view="progress"><span class="nav-icon">↗</span>Monitoring Progres</button>
+        <button class="nav-item mahasiswa-only" data-view="coach"><span class="nav-icon">✧</span>Tanya & Kuis</button>
+        <button class="nav-item mahasiswa-only" data-view="dataset"><span class="nav-icon">▥</span>Dataset Mahasiswa</button>
+        <button class="nav-item dosen-only" data-view="kelas" hidden><span class="nav-icon">▤</span>Kelas Saya</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-mini"><span class="privacy-icon">♧</span><div><strong>Privasi terjaga</strong><small>Data belajar milikmu.</small></div><span class="status-dot"></span></div>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Profil & Privasi</button>
+        <div class="profile-mini">
+          <div class="avatar" id="sidebarAvatar">KR</div><div class="profile-copy"><strong id="sidebarUserName">Mahasiswa</strong><small id="sidebarUserRole">Mahasiswa</small></div><button class="logout-btn" id="logoutBtn" title="Keluar dari SmartStudy"><span>↪</span> Keluar</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel">Hari ini</span>
+          <button class="icon-button notification-button" id="notificationBtn" aria-label="Notifikasi">♧<i></i></button>
+          <button class="top-user-button" id="topUserButton" title="Keluar dari SmartStudy"><span class="avatar avatar-small" id="topAvatar">SS</span><span id="topUserName">Mahasiswa</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL STUDY COMPANION</div><h1>Belajar lebih terarah,<br><span>selangkah demi selangkah.</span></h1><p class="subtitle">Hai, Kevin! Siap membuat progres hari ini? Mari mulai dari prioritasmu.</p></div>
+            <div class="date-card"><span class="date-icon">◷</span><div><small>RINGKASAN HARI INI</small><strong id="dateFull">Senin, 17 Oktober 2026</strong><span>Fokus pada proses, bukan kesempurnaan.</span></div></div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-copy"><span class="pill pill-light"><span class="pulse-dot"></span> RENCANA ADAPTIF</span><h2>Rencana belajarmu<br>siap dijalankan.</h2><p>SmartStudy menyesuaikan sesi berdasarkan target, tenggat, dan progresmu.</p><button class="button button-white" data-go="planner">Lihat rencana belajar <span>→</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="art-card art-card-main"><div class="art-card-top"><span>FOKUS HARI INI</span><span class="tiny-check">✓</span></div><strong>2 jam 30 menit</strong><div class="mini-progress"><span></span></div><small>3 dari 4 sesi terjadwal</small></div><div class="art-card art-card-float"><span class="float-icon">✦</span><div><strong>Good progress!</strong><small>Konsisten itu penting.</small></div></div><div class="art-spark">✦</div></div>
+          </div>
+
+          <div class="section-heading"><div><h2>Ringkasan belajar</h2><p>Gambaran singkat progres dan prioritasmu.</p></div><button class="text-button" data-go="progress">Lihat analisis <span>→</span></button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">◷</span><span class="trend positive">+12% ↗</span></div><small>Waktu belajar minggu ini</small><div class="stat-value">8,5 <span>jam</span></div><div class="stat-foot"><div class="tiny-bars"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:90%"></i><i style="height:65%"></i></div><span>Target 10 jam</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✓</span><span class="trend positive">Stabil</span></div><small>Kepatuhan rencana</small><div class="stat-value">78<span>%</span></div><div class="meter"><span style="width:78%"></span></div><div class="stat-foot"><span>Naik 8% dari minggu lalu</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">▤</span><span class="trend warning">Perlu fokus</span></div><small>Tugas mendatang</small><div class="stat-value">3 <span>tugas</span></div><div class="stat-foot"><span class="foot-dot orange-dot"></span><span>1 tenggat dalam 2 hari</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✧</span><span class="trend positive">Bagus!</span></div><small>Ritme belajar</small><div class="stat-value">4 <span>hari</span></div><div class="stat-foot"><span class="foot-dot green-dot"></span><span>Beruntun minggu ini</span></div></article>
+          </div>
+
+          <div class="dashboard-columns">
+            <section class="panel plan-panel"><div class="panel-heading"><div><h3>Prioritas berikutnya</h3><p>Disusun dari tenggat, bobot, dan waktu yang tersedia.</p></div><button class="dots-btn" aria-label="Pilihan lainnya">•••</button></div>
+              <div class="priority-item"><div class="priority-number">01</div><div class="priority-content"><div class="priority-title">Latihan Query SQL <span class="tag tag-high">Prioritas tinggi</span></div><small>Basis Data · 50 menit</small><div class="priority-meta"><span>◷ Hari ini, 19.00</span><span>Deadline 2 hari lagi</span></div></div><button class="round-arrow" data-start-session="Latihan Query SQL" aria-label="Mulai sesi">↗</button></div>
+              <div class="priority-item"><div class="priority-number muted-number">02</div><div class="priority-content"><div class="priority-title">Review konsep jaringan</div><small>Jaringan Komputer · 50 menit</small><div class="priority-meta"><span>◷ Hari ini, 20.00</span><span>Persiapan UTS</span></div></div><button class="round-arrow" data-start-session="Review konsep jaringan" aria-label="Mulai sesi">↗</button></div>
+              <div class="priority-item"><div class="priority-number muted-number">03</div><div class="priority-content"><div class="priority-title">Baca materi pertemuan 6</div><small>Kecerdasan Buatan · 30 menit</small><div class="priority-meta"><span>◷ Besok, 19.00</span><span>Belajar bertahap</span></div></div><button class="round-arrow" data-start-session="Baca materi pertemuan 6" aria-label="Mulai sesi">↗</button></div>
+              <button class="button button-outline full-button" data-go="planner">Buka jadwal mingguan <span>→</span></button>
+            </section>
+            <section class="panel coach-panel"><div class="panel-heading"><div><h3>Insight dari SmartStudy</h3><p>Rekomendasi berdasarkan aktivitasmu.</p></div><span class="ai-badge">✦ AI</span></div>
+              <div class="insight-illustration"><div class="insight-ring"><span>✦</span></div><div class="insight-lines"><i></i><i></i><i></i></div></div>
+              <div class="insight-copy"><span class="insight-label">REKOMENDASI PERSONAL</span><h4>Belajar singkat, ulangi berkala.</h4><p>Topik Basis Data memiliki tenggat terdekat. Sesi 50 menit dengan jeda singkat dapat membantu kamu tetap fokus.</p></div>
+              <button class="button button-soft full-button" data-go="coach">Diskusikan dengan AI Coach <span>→</span></button>
+              <p class="panel-note">Saran AI adalah pendamping; keputusan akhir tetap di tanganmu.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-planner">
+          <div class="page-heading"><div><div class="eyebrow">PLAN YOUR WEEK</div><h1>Rencana Belajar</h1><p class="subtitle">Atur sesi yang realistis berdasarkan target, tenggat, dan jam efektifmu.</p></div><button class="button button-primary" id="replanBtn">✦ Sesuaikan rencana</button></div>
+          <div class="planner-summary"><div><small>RENCANA AKTIF</small><strong>Minggu, 12 – Sabtu, 18 Oktober</strong><span><i class="status-dot"></i> Draf rencana terakhir disetujui</span></div><div class="summary-mini"><span>Target minggu ini</span><strong>10 jam</strong><div class="meter"><span style="width:78%"></span></div></div><div class="summary-mini"><span>Buffer waktu</span><strong>15% <small>tersedia</small></strong><span class="subtle">Waktu cadangan untuk perubahan</span></div></div>
+          <div class="panel calendar-panel"><div class="calendar-toolbar"><div><h3>Jadwal mingguan</h3><p>Contoh jadwal · pilih sesi untuk memulai check-in.</p></div><div class="week-switch"><button id="prevWeek">←</button><span id="weekLabel">12–18 Okt 2026</span><button id="nextWeek">→</button></div></div>
+            <div class="week-grid" id="weekGrid">
+              <div class="day-column"><div class="day-head"><small>MIN</small><strong>12</strong></div><div class="day-empty">Hari libur</div></div>
+              <div class="day-column"><div class="day-head"><small>SEN</small><strong>13</strong></div><button class="calendar-event event-purple" data-start-session="Baca materi basis data"><small>19.00 · 50 mnt</small><strong>Basis Data</strong><span>Baca materi</span></button></div>
+              <div class="day-column"><div class="day-head"><small>SEL</small><strong>14</strong></div><button class="calendar-event event-blue" data-start-session="Latihan SQL"><small>19.00 · 50 mnt</small><strong>Basis Data</strong><span>Latihan SQL</span></button><button class="calendar-event event-lilac" data-start-session="Review jaringan"><small>20.00 · 40 mnt</small><strong>Jaringan</strong><span>Review konsep</span></button></div>
+              <div class="day-column"><div class="day-head today-head"><small>RAB</small><strong>15</strong></div><button class="calendar-event event-purple" data-start-session="Latihan Query SQL"><small>19.00 · 50 mnt</small><strong>Basis Data</strong><span>Latihan query</span></button><button class="calendar-event event-blue" data-start-session="Review konsep jaringan"><small>20.00 · 50 mnt</small><strong>Jaringan</strong><span>Persiapan UTS</span></button></div>
+              <div class="day-column"><div class="day-head"><small>KAM</small><strong>16</strong></div><button class="calendar-event event-lilac" data-start-session="Kuis AI"><small>19.00 · 30 mnt</small><strong>Kecerdasan AI</strong><span>Kuis formatif</span></button></div>
+              <div class="day-column"><div class="day-head"><small>JUM</small><strong>17</strong></div><button class="calendar-event event-blue" data-start-session="Latihan jaringan"><small>19.00 · 50 mnt</small><strong>Jaringan</strong><span>Latihan soal</span></button></div>
+              <div class="day-column"><div class="day-head"><small>SAB</small><strong>18</strong></div><button class="calendar-event event-purple" data-start-session="Refleksi mingguan"><small>10.00 · 30 mnt</small><strong>Refleksi</strong><span>Evaluasi progres</span></button></div>
+            </div><div class="calendar-legend"><span><i class="legend-dot purple-dot"></i>Belajar mandiri</span><span><i class="legend-dot blue-dot"></i>Latihan / persiapan ujian</span><span><i class="legend-dot lilac-dot"></i>Kuis & refleksi</span></div>
+          </div>
+          <div class="panel rationale-panel"><div class="rationale-icon">✦</div><div><strong>Mengapa jadwal ini?</strong><p>Prioritas mempertimbangkan tenggat tugas, tingkat kesulitan, target belajar, jam efektif (19.00–22.00), dan durasi sesi. Rencana baru akan menunggu konfirmasi sebelum diterapkan.</p></div></div>
+        </section>
+
+        <section class="view" id="view-courses">
+          <div class="page-heading"><div><div class="eyebrow">COURSE & TASK MANAGEMENT</div><h1>Mata Kuliah & Tugas</h1><p class="subtitle">Kelola tugas dan ujian agar SmartStudy dapat menyusun prioritas yang relevan.</p></div><button class="button button-primary" id="addTaskBtn">＋ Tambah tugas</button></div>
+          <div class="course-stats"><div class="mini-stat"><span class="stat-icon purple">▤</span><div><small>Mata kuliah aktif</small><strong>6</strong></div></div><div class="mini-stat"><span class="stat-icon orange">◷</span><div><small>Tugas belum selesai</small><strong id="openTaskCount">3</strong></div></div><div class="mini-stat"><span class="stat-icon blue">✓</span><div><small>Selesai minggu ini</small><strong>4</strong></div></div></div>
+          <div class="panel tasks-panel"><div class="panel-heading"><div><h3>Daftar tugas</h3><p>Tenggat dan prioritas untuk perencanaan adaptif.</p></div><div class="filter-tabs"><button class="filter-tab active" data-filter="all">Semua</button><button class="filter-tab" data-filter="open">Belum selesai</button><button class="filter-tab" data-filter="done">Selesai</button></div></div>
+            <div class="task-table-wrap"><table class="task-table"><thead><tr><th>TUGAS / MATA KULIAH</th><th>TENGGAT</th><th>KESULITAN</th><th>PRIORITAS</th><th>STATUS</th></tr></thead><tbody id="taskRows">
+              <tr data-status="open"><td><div class="task-name"><span class="course-dot dot-purple"></span><div><strong>Latihan Query SQL</strong><small>Basis Data</small></div></div></td><td>19 Okt 2026<small>2 hari lagi</small></td><td>Sedang</td><td><span class="tag tag-high">Tinggi</span></td><td><button class="status-toggle status-open">Belum selesai</button></td></tr>
+              <tr data-status="open"><td><div class="task-name"><span class="course-dot dot-blue"></span><div><strong>Ringkasan topologi jaringan</strong><small>Jaringan Komputer</small></div></div></td><td>21 Okt 2026<small>4 hari lagi</small></td><td>Sulit</td><td><span class="tag tag-high">Tinggi</span></td><td><button class="status-toggle status-open">Belum selesai</button></td></tr>
+              <tr data-status="open"><td><div class="task-name"><span class="course-dot dot-lilac"></span><div><strong>Refleksi materi agen cerdas</strong><small>Kecerdasan Buatan</small></div></div></td><td>23 Okt 2026<small>6 hari lagi</small></td><td>Mudah</td><td><span class="tag tag-medium">Sedang</span></td><td><button class="status-toggle status-open">Belum selesai</button></td></tr>
+              <tr data-status="done"><td><div class="task-name"><span class="course-dot dot-green"></span><div><strong>Rangkuman normalisasi data</strong><small>Basis Data</small></div></div></td><td>15 Okt 2026<small>Selesai tepat waktu</small></td><td>Sedang</td><td><span class="tag tag-low">Rendah</span></td><td><button class="status-toggle status-done">Selesai ✓</button></td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="notice-box"><span>ⓘ</span><p>Data mata kuliah dan tugas pada tampilan ini adalah contoh prototipe. Integrasi SIAKAD resmi berada di luar cakupan prototipe awal.</p></div>
+        </section>
+
+        <section class="view" id="view-checkin">
+          <div class="page-heading"><div><div class="eyebrow">SESSION CHECK-IN</div><h1>Check-in Sesi</h1><p class="subtitle">Catat fokus, durasi, dan kendala setelah sesi belajar untuk memperbarui progres.</p></div></div>
+          <div class="checkin-layout"><div class="panel checkin-form-panel"><div class="panel-heading"><div><h3>Catat sesi belajar</h3><p>Log sesi membantu rencana menjadi lebih adaptif.</p></div><span class="form-step">01 / 01</span></div>
+            <form id="checkinForm"><label for="sessionCourse">Mata kuliah / aktivitas</label><select id="sessionCourse" required><option value="">Pilih aktivitas</option><option>Basis Data — Latihan Query SQL</option><option>Jaringan Komputer — Review konsep</option><option>Kecerdasan Buatan — Kuis formatif</option><option>Belajar mandiri lainnya</option></select>
+              <div class="form-two"><div><label for="sessionDuration">Durasi sesi</label><select id="sessionDuration"><option>25 menit</option><option selected>50 menit</option><option>75 menit</option><option>90 menit</option></select></div><div><label for="focusLevel">Tingkat fokus</label><select id="focusLevel"><option value="3">Baik</option><option value="2">Cukup</option><option value="1">Sulit fokus</option></select></div></div>
+              <label for="sessionOutcome">Apa yang berhasil kamu pelajari?</label><textarea id="sessionOutcome" rows="3" placeholder="Contoh: memahami SELECT, WHERE, dan JOIN..." required></textarea>
+              <label for="sessionObstacle">Kendala (opsional)</label><textarea id="sessionObstacle" rows="2" placeholder="Ada hal yang menghambat belajarmu?"></textarea>
+              <button class="button button-primary full-button" type="submit">Simpan check-in <span>→</span></button>
+            </form>
+          </div><div class="panel checkin-side"><div class="checkin-art"><div class="checkin-check">✓</div><div class="checkin-sun"></div></div><h3>Setiap sesi berarti.</h3><p>Check-in singkat membantumu melihat kebiasaan belajar, bukan sekadar mengejar jam.</p><div class="checkin-tip"><span class="tip-icon">✦</span><div><strong>Refleksi sederhana</strong><small>Catat apa yang berjalan baik dan apa yang ingin kamu coba di sesi berikutnya.</small></div></div><div class="recent-checkins"><div class="panel-heading"><h4>Check-in terakhir</h4><span class="muted">Minggu ini</span></div><div id="recentCheckins"><div class="recent-row"><span class="recent-check">✓</span><div><strong>Latihan SQL dasar</strong><small>Kemarin · 50 menit · Fokus baik</small></div></div><div class="recent-row"><span class="recent-check">✓</span><div><strong>Membaca materi jaringan</strong><small>Senin · 40 menit · Fokus cukup</small></div></div></div></div></div></div>
+        </section>
+
+        <section class="view" id="view-progress">
+          <div class="page-heading"><div><div class="eyebrow">PROGRESS MONITORING</div><h1>Monitoring Progres</h1><p class="subtitle">Pantau tren belajar dan gunakan insight sebagai bahan refleksi mingguan.</p></div><button class="button button-outline" id="exportProgress">↓ Ekspor ringkasan</button></div>
+          <div class="stats-grid progress-stats"><article class="stat-card"><div class="stat-top"><span class="stat-icon purple">◷</span><span class="trend positive">+12%</span></div><small>Total waktu belajar</small><div class="stat-value">8,5 <span>jam</span></div><div class="stat-foot"><span>Per minggu</span></div></article><article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✓</span><span class="trend positive">+8%</span></div><small>Kepatuhan rencana</small><div class="stat-value">78<span>%</span></div><div class="meter"><span style="width:78%"></span></div></article><article class="stat-card"><div class="stat-top"><span class="stat-icon green">✧</span><span class="trend positive">+2 sesi</span></div><small>Sesi selesai</small><div class="stat-value" id="completedSessions">12 <span>sesi</span></div><div class="stat-foot"><span>Dalam 7 hari terakhir</span></div></article><article class="stat-card"><div class="stat-top"><span class="stat-icon orange">⚑</span><span class="trend warning">Pantau</span></div><small>Deadline dekat</small><div class="stat-value">1 <span>tugas</span></div><div class="stat-foot"><span>Perlu perhatian</span></div></article></div>
+          <div class="dashboard-columns progress-columns"><section class="panel chart-panel"><div class="panel-heading"><div><h3>Waktu belajar</h3><p>Jam belajar per hari · ilustrasi data prototipe</p></div><select class="compact-select" id="chartRange"><option>7 hari terakhir</option><option>4 minggu terakhir</option></select></div><div class="chart-area"><div class="chart-y"><span>3j</span><span>2j</span><span>1j</span><span>0</span></div><div class="chart-main"><div class="chart-gridlines"><i></i><i></i><i></i><i></i></div><div class="bar-chart" id="barChart"><div class="bar-wrap"><div class="bar" style="height:40%"><span>1,2</span></div><small>Min</small></div><div class="bar-wrap"><div class="bar" style="height:65%"><span>1,9</span></div><small>Sen</small></div><div class="bar-wrap"><div class="bar" style="height:48%"><span>1,4</span></div><small>Sel</small></div><div class="bar-wrap"><div class="bar bar-today" style="height:82%"><span>2,4</span></div><small>Rab</small></div><div class="bar-wrap"><div class="bar" style="height:35%"><span>1,0</span></div><small>Kam</small></div><div class="bar-wrap"><div class="bar" style="height:58%"><span>1,7</span></div><small>Jum</small></div><div class="bar-wrap"><div class="bar" style="height:25%"><span>0,7</span></div><small>Sab</small></div></div></div></div><div class="chart-footer"><span><i class="legend-dot purple-dot"></i>Waktu belajar tercatat</span><strong>8,5 jam total</strong></div></section>
+            <section class="panel progress-insight"><div class="panel-heading"><div><h3>Refleksi mingguan</h3><p>Insight dari aktivitasmu.</p></div><span class="ai-badge">✦ AI</span></div><div class="reflection-score"><div class="score-circle"><strong>78</strong><small>/ 100</small></div><div><strong>Ritme belajar cukup konsisten</strong><p>Kamu menyelesaikan sebagian besar sesi yang direncanakan.</p></div></div><div class="reflection-item"><span class="reflection-icon good">✓</span><div><strong>Yang berjalan baik</strong><p>Sesi belajar malam lebih sering selesai.</p></div></div><div class="reflection-item"><span class="reflection-icon warn">!</span><div><strong>Yang bisa ditingkatkan</strong><p>Siapkan waktu cadangan untuk tugas dengan tenggat dekat.</p></div></div><button class="button button-soft full-button" data-go="checkin">Catat refleksi / check-in <span>→</span></button></section></div>
+          <div class="notice-box"><span>ⓘ</span><p>Indikator dan grafik adalah contoh untuk demonstrasi UI. Nilai bukan hasil evaluasi penelitian atau penilaian akademik resmi.</p></div>
+        </section>
+
+        <section class="view" id="view-coach">
+          <div class="page-heading"><div><div class="eyebrow">AI LEARNING COACH</div><h1>Tanya & Kuis</h1><p class="subtitle">Diskusikan materi, minta petunjuk belajar, atau latihan dengan kuis formatif.</p></div><span class="ai-badge large-ai">✦ SmartStudy AI</span></div>
+          <div class="coach-layout"><section class="panel chat-panel"><div class="chat-header"><div class="coach-avatar">✦</div><div><strong>AI Learning Coach</strong><small><span class="status-dot"></span> Pendamping belajar · AI terhubung melalui API</small></div><span class="verified-pill">RAG + sumber</span></div><div class="chat-messages" id="chatMessages"><div class="chat-date">HARI INI</div><div class="message assistant-message"><div class="message-avatar">✦</div><div class="message-bubble"><p>Hai, Kevin! 👋 Aku bisa bantu kamu memahami materi, menyusun strategi belajar, atau membuat kuis latihan.</p><p>Apa yang ingin kamu pelajari hari ini?</p><small>SmartStudy Coach · contoh respons</small></div></div><div class="suggestion-chips"><button data-prompt="Buat kuis formatif tentang agen cerdas">Buat kuis agen cerdas</button><button data-prompt="Bantu jelaskan konsep JOIN pada SQL">Jelaskan JOIN SQL</button><button data-prompt="Bantu prioritaskan tugas minggu ini">Prioritaskan tugasku</button></div></div><form class="chat-input-row" id="chatForm"><input id="chatInput" type="text" placeholder="Tulis pertanyaan atau topik belajar..." autocomplete="off" /><button class="send-button" type="submit" aria-label="Kirim pesan">↑</button></form><div class="chat-disclaimer">Jawaban diproses oleh model AI melalui backend PHP. Jangan masukkan data pribadi atau rahasia; verifikasi materi dengan sumber kuliah.</div></section>
+            <aside class="coach-side"><div class="panel quiz-card"><div class="quiz-card-top"><span class="quiz-icon">✧</span><span class="tag tag-medium">KUIS FORMATIF</span></div><h3>Uji pemahamanmu</h3><p>Latihan singkat membantu kamu mengetahui bagian yang perlu diulang.</p><div class="quiz-meta"><span>5 pertanyaan</span><span>•</span><span>± 5 menit</span></div><button class="button button-primary full-button" id="startQuizBtn">Mulai kuis <span>→</span></button></div><div class="panel source-card"><div class="panel-heading"><div><h3>Sumber belajar</h3><p>Contoh panel rujukan materi.</p></div><span class="source-icon">▤</span></div><div class="source-row"><span class="pdf-icon">PDF</span><div><strong>Catatan Kuliah — Agen Cerdas</strong><small>Knowledge base · contoh</small></div><span class="source-arrow">↗</span></div><div class="source-row"><span class="pdf-icon doc-icon">DOC</span><div><strong>Modul Praktikum Basis Data</strong><small>Materi yang dikurasi · contoh</small></div><span class="source-arrow">↗</span></div><p class="source-note">Dalam implementasi, jawaban berbasis materi menyertakan sitasi dan tingkat kepercayaan bila tersedia.</p></div><div class="escalation-note"><span>ⓘ</span><p>Jika sumber tidak ditemukan atau respons tidak dapat dipastikan, SmartStudy seharusnya menjelaskan keterbatasan dan mengarahkan ke sumber atau manusia yang relevan.</p></div></aside></div>
+        </section>
+
+        <section class="view" id="view-dataset">
+          <div class="page-heading"><div><div class="eyebrow">PYTHON DATA PROCESSING</div><h1>Dataset Performa Mahasiswa</h1><p class="subtitle">Python membersihkan dataset Student Performance, lalu hasilnya diimpor ke MySQL untuk ditampilkan di SmartStudy.</p></div></div>
+          <div class="course-stats dataset-stats">
+            <div class="mini-stat"><span class="stat-icon purple">▥</span><div><small>Total data mahasiswa</small><strong id="datasetTotal">0</strong></div></div>
+            <div class="mini-stat"><span class="stat-icon orange">★</span><div><small>Rata-rata nilai akhir</small><strong id="datasetAverage">—</strong></div></div>
+            <div class="mini-stat"><span class="stat-icon blue">◷</span><div><small>Rata-rata waktu belajar</small><strong id="datasetStudy">—</strong></div></div>
+          </div>
+          <div class="panel tasks-panel dataset-search-panel">
+            <div class="panel-heading"><div><h3>Cari Nilai Mahasiswa</h3><p>Masukkan ID mahasiswa untuk melihat nilai akhir dan detail performanya.</p></div></div>
+            <form id="datasetSearchForm" class="dataset-search-form">
+              <div class="dataset-search-field"><label for="datasetStudentId">ID Mahasiswa</label><input id="datasetStudentId" type="number" min="1" placeholder="Contoh: 1, 25, 100" required></div>
+              <button class="button button-primary" type="button" id="datasetSearchBtn">Cari Nilai <span>→</span></button>
+              <button class="button button-secondary" type="button" id="datasetSearchReset">Reset</button>
+            </form>
+            <div id="datasetSearchResult" class="dataset-search-result" aria-live="polite"><span class="dataset-search-hint">Hasil pencarian nilai akan tampil di sini.</span></div>
+          </div>
+          <div class="panel tasks-panel">
+            <div class="panel-heading"><div><h3>Import hasil pengolahan Python</h3><p>Unggah student_performance_clean.csv dari folder python_dataset/output.</p></div></div>
+            <form id="datasetImportForm" class="dataset-import-form">
+              <label for="datasetCsv">File CSV hasil Python</label>
+              <input id="datasetCsv" type="file" accept=".csv,text/csv" required>
+              <button class="button button-primary" type="submit" id="datasetImportBtn">Import ke Database</button>
+            </form>
+            <p class="panel-note" id="datasetMessage">Belum ada file yang diimpor. Jalankan olah_dataset.py terlebih dahulu.</p>
+          </div>
+          <div class="panel tasks-panel">
+            <div class="panel-heading"><div><h3>Ringkasan dataset</h3><p>Statistik dihitung dari data yang sudah tersimpan di MySQL.</p></div></div>
+            <div class="dataset-detail-grid">
+              <div><span>Rata-rata kehadiran</span><strong id="datasetAttendance">—</strong></div>
+              <div><span>Distribusi nilai akhir</span><div id="datasetGrades" class="dataset-grade-list">Belum ada data</div></div>
+            </div>
+          </div>
+          <div class="notice-box compact-notice"><span>ⓘ</span><p>Python hanya digunakan untuk pembersihan dan analisis CSV. Login, penyimpanan, API, dan tampilan SmartStudy tetap berjalan dengan PHP, MySQL, HTML, CSS, dan JavaScript.</p></div>
+        </section>
+
+        <section class="view" id="view-kelas">
+          <div class="page-heading"><div><p class="eyebrow">MODE DOSEN</p><h1>Kelas <span>Saya</span></h1><p class="subtitle">Pantau aktivitas belajar mahasiswa di kelas yang kamu ampu.</p></div></div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-top"><div class="stat-icon purple">▤</div></div><small>Mahasiswa</small><div class="stat-value" id="dosenTotal">—</div><div class="stat-foot">Terdaftar di kelas terpilih</div></div>
+            <div class="stat-card"><div class="stat-top"><div class="stat-icon green">✓</div></div><small>Aktif 14 hari</small><div class="stat-value" id="dosenActive">—</div><div class="stat-foot">Punya sesi belajar tercatat</div></div>
+            <div class="stat-card"><div class="stat-top"><div class="stat-icon orange">!</div></div><small>Perlu perhatian</small><div class="stat-value" id="dosenRisk">—</div><div class="stat-foot">Tidak aktif / tugas terlambat / skor &lt;60</div></div>
+          </div>
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div><h3>Aktivitas mahasiswa</h3><p>Agregat belajar, bukan isi percakapan AI.</p></div>
+              <div class="filter-tabs"><select class="compact-select" id="dosenClassSelect"><option>Memuat kelas…</option></select></div>
+            </div>
+            <div class="task-table-wrap"><table class="task-table"><thead><tr><th>Mahasiswa</th><th>Jam belajar 14 hari</th><th>Sesi</th><th>Rata-rata kuis</th><th>Tugas terlambat</th><th>Status</th></tr></thead><tbody id="dosenRows"><tr><td colspan="6" class="empty-state">Pilih kelas untuk memuat data.</td></tr></tbody></table></div>
+            <div class="notice-box"><span>ⓘ</span><p>Dosen melihat agregat (jam belajar, skor kuis, keterlambatan tugas). Transkrip percakapan dengan AI tidak ditampilkan.</p></div>
+          </section>
+          <section class="panel" id="weeklyPanel" style="margin-top:16px">
+            <div class="panel-heading"><div><h3>Tren mingguan</h3><p>Total jam belajar per minggu. Snapshot disimpan, tidak hilang saat jendela 14 hari bergeser.</p></div>
+              <button class="button button-outline" id="weeklySnapshotBtn" type="button">Simpan minggu ini</button></div>
+            <div id="weeklyChart" class="weekly-chart"><p class="empty-state">Belum ada snapshot. Tekan “Simpan minggu ini”.</p></div>
+            <p class="muted" id="weeklyNote"></p>
+          </section>
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-heading"><div><h3>Tambah kelas / mahasiswa</h3><p>Mahasiswa harus sudah punya akun SmartStudy.</p></div></div>
+            <form id="dosenClassForm" class="form-two"><div class="form-two"><div><label for="newClassName">Nama kelas</label><input id="newClassName" placeholder="Basis Data — Kelas B" required /></div><div><label for="newClassTerm">Semester</label><input id="newClassTerm" placeholder="2026/2027 Ganjil" /></div></div><button class="button button-primary" type="submit">Buat kelas</button></form>
+            <form id="dosenEnrollForm" class="form-two" style="margin-top:12px"><div><label for="enrollEmail">Email mahasiswa</label><input id="enrollEmail" type="email" placeholder="nama@kampus.ac.id" required /></div><button class="button button-outline" type="submit">Tambahkan ke kelas</button></form>
+          </section>
+        </section>
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><div class="eyebrow">YOUR PROFILE & PRIVACY</div><h1>Profil & Privasi</h1><p class="subtitle">Kelola preferensi belajar, kontrol data, dan izin berbagi progres.</p></div><button class="button button-primary" id="saveSettings">Simpan perubahan</button></div>
+          <div class="settings-layout"><div class="panel settings-panel"><div class="panel-heading"><div><h3>Profil belajar</h3><p>Digunakan untuk personalisasi rencana.</p></div></div><form id="settingsForm"><label for="effectiveTime">Jam efektif belajar</label><select id="effectiveTime"><option>Pagi (06.00–09.00)</option><option>Siang (13.00–16.00)</option><option selected>Malam (19.00–22.00)</option><option>Fleksibel</option></select><div class="form-two"><div><label for="sessionLength">Durasi sesi pilihan</label><select id="sessionLength"><option>25 menit</option><option selected>50 menit</option><option>75 menit</option></select></div><div><label for="weeklyTarget">Target mingguan</label><select id="weeklyTarget"><option>5 jam</option><option selected>10 jam</option><option>15 jam</option><option>20 jam</option></select></div></div><label>Hari libur</label><div class="day-checkboxes"><label><input type="checkbox" value="Senin"> Sen</label><label><input type="checkbox" value="Selasa"> Sel</label><label><input type="checkbox" value="Rabu"> Rab</label><label><input type="checkbox" value="Kamis"> Kam</label><label><input type="checkbox" value="Jumat"> Jum</label><label><input type="checkbox" value="Sabtu"> Sab</label><label><input type="checkbox" value="Minggu" checked> Min</label></div><div class="settings-divider"></div><h3>Kontrol privasi</h3><div class="setting-row"><div><strong>Pengingat belajar</strong><small>Pengingat untuk sesi dan tenggat tugas.</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div class="setting-row"><div><strong>Berbagi ringkasan dengan Dosen PA</strong><small>Hanya aktif setelah persetujuan eksplisit.</small></div><label class="switch"><input type="checkbox" id="shareProgress"><span></span></label></div><div class="setting-row"><div><strong>Personalisasi berdasarkan aktivitas</strong><small>Gunakan check-in dan progres untuk menyusun saran.</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div class="privacy-actions"><button type="button" class="button button-outline" id="exportData">↓ Ekspor data saya</button><button type="button" class="button button-danger-outline" id="deleteData">Hapus data demo</button></div></form></div><aside class="panel privacy-info"><div class="privacy-shield">♧</div><h3>Kontrol tetap di tanganmu.</h3><p>SmartStudy dirancang dengan prinsip minimisasi data, tujuan yang jelas, persetujuan, dan hak pengguna atas data.</p><div class="privacy-point"><span>✓</span><div><strong>Persetujuan eksplisit</strong><small>Rencana baru tidak diterapkan tanpa konfirmasi.</small></div></div><div class="privacy-point"><span>✓</span><div><strong>Akses terbatas</strong><small>Dosen PA hanya melihat ringkasan yang disetujui.</small></div></div><div class="privacy-point"><span>✓</span><div><strong>Data dapat dikontrol</strong><small>Ekspor dan penghapusan tersedia sebagai konsep UI.</small></div></div><div class="notice-box compact-notice"><span>ⓘ</span><p>Pengaturan ini belum terhubung ke backend; perubahan hanya untuk demonstrasi.</p></div></aside></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true"><div class="modal"><div class="modal-heading"><div><span class="eyebrow">TASK MANAGEMENT</span><h2>Tambah tugas</h2><p>Tambahkan informasi untuk membantu penentuan prioritas.</p></div><button class="modal-close" data-close-modal="taskModal" aria-label="Tutup">×</button></div><form id="taskForm"><label for="newTaskName">Nama tugas</label><input id="newTaskName" required placeholder="Contoh: Latihan normalisasi database" /><label for="newTaskCourse">Mata kuliah</label><input id="newTaskCourse" required placeholder="Contoh: Basis Data" /><div class="form-two"><div><label for="newTaskDue">Tenggat</label><input type="date" id="newTaskDue" required /></div><div><label for="newTaskDifficulty">Tingkat kesulitan</label><select id="newTaskDifficulty"><option>Mudah</option><option selected>Sedang</option><option>Sulit</option></select></div></div><button class="button button-primary full-button" type="submit">Tambah ke daftar</button></form></div></div>
+
+  <div class="modal-backdrop" id="replanModal" aria-hidden="true"><div class="modal"><div class="modal-heading"><div><span class="eyebrow">ADAPTIVE PLANNER</span><h2>Usulan penyesuaian rencana</h2><p>SmartStudy meninjau kembali tenggat, beban, dan sesi yang terlewat.</p></div><button class="modal-close" data-close-modal="replanModal" aria-label="Tutup">×</button></div><div class="replan-callout"><span>✦</span><div><strong>Usulan perubahan</strong><p>Prioritaskan Latihan Query SQL karena tenggat lebih dekat. Pertahankan sesi 50 menit dan buffer 15%.</p></div></div><label for="replanReason">Apa yang berubah?</label><select id="replanReason"><option>Tenggat tugas berubah</option><option>Ada tugas baru</option><option>Sesi belajar terlewat</option><option>Waktu belajar berkurang</option></select><div class="modal-actions"><button class="button button-outline" data-close-modal="replanModal">Nanti saja</button><button class="button button-primary" id="confirmReplan">Setujui usulan</button></div><p class="modal-footnote">Rencana tidak akan diubah tanpa konfirmasi eksplisit mahasiswa.</p></div></div>
+
+  <div class="modal-backdrop" id="sessionModal" aria-hidden="true"><div class="modal"><div class="modal-heading"><div><span class="eyebrow">FOCUS SESSION</span><h2 id="sessionModalTitle">Mulai sesi belajar</h2><p>Mulai belajar dan catat hasilnya melalui check-in.</p></div><button class="modal-close" data-close-modal="sessionModal" aria-label="Tutup">×</button></div><div class="session-start-card"><span class="session-start-icon">◷</span><div><strong id="sessionStartName">Aktivitas belajar</strong><small>Durasi rekomendasi · 50 menit</small></div><span class="tag tag-high">Prioritas</span></div><p class="session-note">Fokus pada satu tujuan kecil. Jika rencana berubah, kamu bisa mencatat kendala dan meminta penyesuaian.</p><div class="modal-actions"><button class="button button-outline" data-close-modal="sessionModal">Kembali</button><button class="button button-primary" id="goToCheckin">Lanjut ke check-in →</button></div></div></div>
+
+  <div class="modal-backdrop" id="quizModal" aria-hidden="true"><div class="modal quiz-modal"><div class="modal-heading"><div><span class="eyebrow">KUIS FORMATIF</span><h2 id="quizTitle">Cek pemahamanmu</h2><p id="quizCounter">Pertanyaan 1 dari 5</p></div><button class="modal-close" data-close-modal="quizModal" aria-label="Tutup">×</button></div><div class="quiz-progress"><span id="quizProgressBar"></span></div><div id="quizQuestionArea"></div><div class="modal-actions"><span class="quiz-feedback" id="quizFeedback"></span><button class="button button-primary" id="quizNext" disabled>Jawab & lanjut →</button></div></div></div>
+  <script src="script.js"></script>
+  <script src="dataset-search.js"></script>
+</body>
+</html>

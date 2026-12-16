@@ -1,0 +1,4 @@
+# ponytail: cegah .env & file SQL/skrip terbaca lewat web. Hapus bila bukan Apache.
+<FilesMatch "^\.env$|^.*\.(sql|sh|md|txt)$">
+  Require all denied
+</FilesMatch>
