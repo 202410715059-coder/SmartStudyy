@@ -1,4 +1,10 @@
-# ponytail: cegah .env & file SQL/skrip terbaca lewat web. Hapus bila bukan Apache.
-<FilesMatch "^\.env$|^.*\.(sql|sh|md|txt)$">
+Options -Indexes
+# ponytail: tidak ada lagi jalur AI lokal (Gemini/OpenAI); semua lewat 9Router via .env.
+<FilesMatch "\.local\.php$">
   Require all denied
 </FilesMatch>
+
+# .env berisi kredensial; jangan disajikan lewat web
+<Files ".env">
+  Require all denied
+</Files>
